@@ -1,11 +1,111 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-<meta charset="UTF-8">
-<title>Мій сайт</title>
-<link rel="stylesheet" href="./css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Запис на консультацію — Веб-форма</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>Привіт, світ!</h1>
+  <main class="page-wrapper">
+    <section class="form-section" aria-labelledby="form-title">
+      <h1 id="form-title">Запис на консультацію</h1>
+      <p class="form-subtitle">Заповніть форму нижче — ми зв'яжемося з вами найближчим часом.</p>
+
+      <!--
+        Валідація регулярним виразом для телефону: pattern="^\+380\d{9}$"
+        ^          — початок рядка
+        \+380      — фіксований код України +380 (+ екранується, бо в регулярних виразах це спецсимвол)
+        \d{9}      — рівно 9 цифр (будь-яка цифра 0-9, повторена 9 разів)
+        $          — кінець рядка
+        Разом виходить формат +380XXXXXXXXX (13 символів).
+      -->
+      <form class="contact-form" action="#" method="post">
+        <div class="form-group">
+          <label for="user-name">Ім'я *</label>
+          <input
+            type="text"
+            id="user-name"
+            name="user_name"
+            minlength="2"
+            maxlength="30"
+            placeholder="Наприклад, Олена"
+            required
+          >
+          <small class="hint">Від 2 до 30 символів.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="user-email">Електронна пошта *</label>
+          <input
+            type="email"
+            id="user-email"
+            name="user_email"
+            placeholder="name@example.com"
+            required
+          >
+          <small class="hint">Введіть коректну адресу електронної пошти.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="user-phone">Номер телефону *</label>
+          <input
+            type="tel"
+            id="user-phone"
+            name="user_phone"
+            pattern="^\+380\d{9}$"
+            maxlength="13"
+            placeholder="+380501234567"
+            title="Введіть номер у форматі +380 та 9 цифр (наприклад, +380501234567)"
+            required
+          >
+          <small class="hint">Формат: +380 та 9 цифр (наприклад, +380501234567).</small>
+        </div>
+
+        <div class="form-group">
+          <label for="user-age">Вік *</label>
+          <input
+            type="number"
+            id="user-age"
+            name="user_age"
+            min="12"
+            max="99"
+            placeholder="Наприклад, 16"
+            required
+          >
+          <small class="hint">Допустимий вік: від 12 до 99 років.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="service-topic">Тема або послуга *</label>
+          <select id="service-topic" name="service_topic" required>
+            <option value="" disabled selected>Оберіть варіант зі списку</option>
+            <option value="web-design">Розробка та оформлення сайту</option>
+            <option value="consultation">Індивідуальна консультація</option>
+            <option value="audit">Перевірка та покращення проєкту</option>
+            <option value="other">Інше питання</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="user-message">Повідомлення (необов'язково)</label>
+          <textarea
+            id="user-message"
+            name="user_message"
+            rows="4"
+            maxlength="500"
+            placeholder="Напишіть деталі вашого запиту або коментар..."
+          ></textarea>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="agree-terms" name="agree_terms" required>
+          <label for="agree-terms">Я погоджуюся на обробку персональних даних *</label>
+        </div>
+
+        <button type="submit" class="submit-btn">Надіслати форму</button>
+      </form>
+    </section>
+  </main>
 </body>
 </html>

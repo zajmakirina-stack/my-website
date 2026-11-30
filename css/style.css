@@ -1,12 +1,118 @@
-body {
-font-family: Arial, sans-serif;
-background-color: #f4f7fb;
-color: #1f2937;
-max-width: 720px;
-margin: 40px auto;
-padding: 0 16px;
+/* Усі стилі обмежені контейнером .form-section, щоб не впливати на решту сторінки */
+.form-section {
+  max-width: 540px;
+  margin: 40px auto;
+  padding: 28px;
+  background-color: #ffffff;
+  color: #1f2937;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  box-sizing: border-box;
 }
 
-h1 {
-color: #1d4ed8;
+.form-section *,
+.form-section *::before,
+.form-section *::after {
+  box-sizing: border-box;
+}
+
+.form-section h1 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+  color: #111827;
+}
+
+.form-subtitle {
+  margin: 0 0 24px;
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+.contact-form .form-group {
+  margin-bottom: 18px;
+}
+
+.contact-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form input[type="tel"],
+.contact-form input[type="number"],
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #111827;
+  background-color: #f9fafb;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Підсвічування валідних заповнених полів */
+.contact-form input:not(:placeholder-shown):valid,
+.contact-form select:valid,
+.contact-form textarea:not(:placeholder-shown):valid {
+  border-color: #16a34a;
+  background-color: #f0fdf4;
+}
+
+/* Підсвічування невалідних полів, у яких уже є введені дані або які вже втратили фокус після взаємодії */
+.contact-form input:not(:placeholder-shown):invalid,
+.contact-form select:invalid:focus,
+.contact-form textarea:not(:placeholder-shown):invalid {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.contact-form .hint {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+.contact-form .checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-form .checkbox-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.contact-form .checkbox-group label {
+  margin: 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.contact-form .submit-btn {
+  width: 100%;
+  padding: 12px 18px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.contact-form .submit-btn:hover {
+  background-color: #1d4ed8;
 }
